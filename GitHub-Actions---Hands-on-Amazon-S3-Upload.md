@@ -42,7 +42,7 @@ jobs:
         #SOURCE_DIR: 'public'      # optional: defaults to entire repository
 ```
 * Algunas notas:
-** Vemos que la accion se realiza en cada PUSH a la rama MASTER. En nuestro caso puntual, el repositorio posee una rama llamada MAIN, no MASTER. Es necesario realizar este cambio.
-** Vemos que la accion a realizar es un DEPLOY, los STEPS son los pasos a realizar, y al parecer USES utiliza un repositorio de jakejarvis en la rama master (haremos una investigacion mas profunda sobre estos USES).
-** En args hemos agregado --exclude '.git*/*' para evitar que cualquier folder u archivo que empiece con .git se sincronice a S3. Esto puede ser util si queremos que algunos archivos no sean subidos a S3.
-** Env son variables de entorno que se configuran en github
+    * Vemos que la accion se realiza en cada PUSH a la rama MASTER. En nuestro caso puntual, el repositorio posee una rama llamada MAIN, no MASTER. Es necesario realizar este cambio.
+    * Vemos que la accion a realizar es un DEPLOY, los STEPS son los pasos a realizar, y al parecer USES utiliza un repositorio de jakejarvis en la rama master (haremos una investigacion mas profunda sobre estos USES).
+    * En args hemos agregado --exclude '.git*/*' para evitar que cualquier folder u archivo que empiece con .git se sincronice a S3. Esto puede ser util si queremos que algunos archivos no sean subidos a S3.
+    * Env son variables de entorno que se configuran en github
