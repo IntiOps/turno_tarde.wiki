@@ -18,7 +18,7 @@ Para realizar una sincronizacion con Amazon S3 podemos usar la siguiente documen
 ## Pasos a realizar en el editor de codigo
 * **Paso 1:** Crear una carpeta `.github/workflows` (notar el '.' antes de github)
 * **Paso 2:** Crear un archivo .yaml (nosotros hemos creado `main.yaml`) y nos guiamos de la estructura  que nos da la documentacion anterior
-```
+```yaml
 name: S3 Upload MuniLima Test
 
 on:
