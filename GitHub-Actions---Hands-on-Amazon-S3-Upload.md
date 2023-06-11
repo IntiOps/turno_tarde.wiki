@@ -18,36 +18,36 @@ Para realizar una sincronizacion con Amazon S3 podemos usar la siguiente documen
 ## Pasos a realizar en el editor de codigo
 * **Paso 1:** Crear una carpeta `.github/workflows` (notar el '.' antes de github)
 * **Paso 2:** Crear un archivo .yaml (nosotros hemos creado `main.yaml`) y nos guiamos de la estructura  que nos da la documentacion anterior
-```yaml
-name: S3 Upload MuniLima Test
+    ```yaml
+    name: S3 Upload MuniLima Test
 
-on:
-  push:
-    branches:
-    - main
+    on:
+      push:
+        branches:
+        - main
 
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@master
-    - uses: jakejarvis/s3-sync-action@master
-      with:
-        args: --acl public-read --follow-symlinks --delete --exclude '.git*/*'
-      env:
-        AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
-        AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-        AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-        AWS_REGION: ${{ secrets.AWS_REGION }}   # optional: defaults to us-east-1
-        #SOURCE_DIR: 'public'      # optional: defaults to entire repository
-```
-* Algunas notas:
+    jobs:
+      deploy:
+        runs-on: ubuntu-latest
+        steps:
+        - uses: actions/checkout@master
+        - uses: jakejarvis/s3-sync-action@master
+          with:
+            args: --acl public-read --follow-symlinks --delete --exclude '.git*/*'
+          env:
+            AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
+            AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+            AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+            AWS_REGION: ${{ secrets.AWS_REGION }}   # optional: defaults to us-east-1
+            #SOURCE_DIR: 'public'      # optional: defaults to entire repository
+    ```
+    Algunas notas:
     * Vemos que la accion se realiza en cada PUSH a la rama MAIN. En nuestro caso puntual, el repositorio posee una rama llamada MAIN, no MASTER como podria suceder en otros repositorios.
     * Vemos que el nombre del trabajo a realizar es "DEPLOY", los STEPS son los pasos a realizar (cada paso tiene un guion '-' al inicio)
     * USES hace un llamado a otra action, en este caso utiliza una action para obtener el commit (actions/checkout@master) y otra action (jakejarvis/s3-sync-action@master) que posee algunos argumentos y variables de entorno
     * En args hemos agregado `--exclude '.git*/*'` para evitar que cualquier folder u archivo que empiece con .git se sincronice a S3. Esto puede ser util si queremos que algunos archivos no sean subidos a S3. `--delete` elimina todo lo que habia anteriormente en el bucket s3
     * Este tipo de variables `${{ secrets.AWS_S3_BUCKET }}` las obtenemos de los secrets de nuestro repositorio
-![IntiopsSecrets](https://github.com/IntiOps/turno_tarde/assets/9962315/81d9fdb1-07a6-4861-9785-de3e82cc72c1)
+<br>![IntiopsSecrets](https://github.com/IntiOps/turno_tarde/assets/9962315/81d9fdb1-07a6-4861-9785-de3e82cc72c1)
 
 * **Paso3:** Con esto listo podemos probar nuestra nueva action. Para eso hemos creado un archivo `index.html`
 <br>![index_html](https://github.com/IntiOps/turno_tarde/assets/9962315/f24d68b2-6e2c-41ea-aa60-3676a9ccbf6e)
@@ -64,6 +64,7 @@ jobs:
 <br>![actionError](https://github.com/IntiOps/turno_tarde/assets/9962315/d5443b78-b5ea-42a6-bb3e-e341e1336303)
 
     Si lo leemos observamos que dice `The bucket does not allow ACLs`
+    
     Este es un tema de la configuracion del bucket S3 en AWS (**NOTA:** Estas configuraciones no son optimas en los temas de seguridad, sin embargo las realizamos de esta manera por motivos didacticos sobre el github action)
     * Habilitamos el ACL en el bucket
 <br>![bucketACL](https://github.com/IntiOps/turno_tarde/assets/9962315/35b3ee75-ec05-4595-8543-fc1965c1e8aa)
