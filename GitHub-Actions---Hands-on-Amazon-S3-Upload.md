@@ -61,6 +61,7 @@ jobs:
 ![githubAction](https://github.com/IntiOps/turno_tarde/assets/9962315/34436e16-8010-45be-9275-7fd980f42ef1)
 
     Pero obtenemos un error
+
 ![actionError](https://github.com/IntiOps/turno_tarde/assets/9962315/d5443b78-b5ea-42a6-bb3e-e341e1336303)
 
     Si lo leemos observamos que dice `The bucket does not allow ACLs`
@@ -71,4 +72,9 @@ jobs:
 ![bucketPolicy](https://github.com/IntiOps/turno_tarde/assets/9962315/9bcfd382-ccaa-47ac-8a60-66b9e44b50be)
     * Y habilitamos el acceso publico
 ![bucketPublicAccess](https://github.com/IntiOps/turno_tarde/assets/9962315/34fadfd0-ba3c-402b-bd17-7fbdbcee91fb)
+
+* **Paso 4:** Luego si realizamos nuevamente los comandos de git y realizamos el push observamos que ahora no obtenemos ningun error
+![actionOK](https://github.com/IntiOps/turno_tarde/assets/9962315/04cefb71-71a9-4ed6-aee4-838b6ad120b2)
+    Ademas observamos que los archivos se subieron correctamente al bucket
+![bucketWithFiles](https://github.com/IntiOps/turno_tarde/assets/9962315/818ee3c8-0a41-4604-9183-96fc60494074)
 
