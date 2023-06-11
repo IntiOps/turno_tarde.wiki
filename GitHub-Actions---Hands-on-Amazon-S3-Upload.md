@@ -61,7 +61,6 @@ jobs:
 ![githubAction](https://github.com/IntiOps/turno_tarde/assets/9962315/34436e16-8010-45be-9275-7fd980f42ef1)
 
     Pero obtenemos un error
-
 ![actionError](https://github.com/IntiOps/turno_tarde/assets/9962315/d5443b78-b5ea-42a6-bb3e-e341e1336303)
 
     Si lo leemos observamos que dice `The bucket does not allow ACLs`
