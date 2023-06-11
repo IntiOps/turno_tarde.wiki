@@ -1,4 +1,4 @@
-# Como crear un github action para la subida automatica a S3
+## Prerequisitos en AWS
 
 Primero en AWS (IAM) debemos tener un usuario con los permisos necesarios para acceder a S3
 <br>![S3BucketUser](https://github.com/IntiOps/turno_tarde/assets/9962315/21813ef1-a9e4-46b9-8ae7-0a2c4bd79dcb)
