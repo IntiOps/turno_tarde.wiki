@@ -57,14 +57,14 @@ jobs:
     * `git commit -m "Initial commit for github actions"`
     * `git push`
 
-Con esto podemos observar que la accion ya se esta realizando en github
+    Con esto podemos observar que la accion ya se esta realizando en github
 ![githubAction](https://github.com/IntiOps/turno_tarde/assets/9962315/34436e16-8010-45be-9275-7fd980f42ef1)
 
-Pero obtenemos un error
+    Pero obtenemos un error
 ![actionError](https://github.com/IntiOps/turno_tarde/assets/9962315/d5443b78-b5ea-42a6-bb3e-e341e1336303)
 
-Si lo leemos observamos que dice `The bucket does not allow ACLs`
-Este es un tema de la configuracion del bucket S3 en AWS (**NOTA:** Estas configuraciones no son optimas en los temas de seguridad, sin embargo las realizamos de esta manera por motivos didacticos sobre el github action)
+    Si lo leemos observamos que dice `The bucket does not allow ACLs`
+    Este es un tema de la configuracion del bucket S3 en AWS (**NOTA:** Estas configuraciones no son optimas en los temas de seguridad, sin embargo las realizamos de esta manera por motivos didacticos sobre el github action)
     * Habilitamos el ACL en el bucket
 ![bucketACL](https://github.com/IntiOps/turno_tarde/assets/9962315/35b3ee75-ec05-4595-8543-fc1965c1e8aa)
     * Tambien definimos las politicas del bucket
